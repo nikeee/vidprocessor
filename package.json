@@ -2,11 +2,14 @@
   "name": "vidprocessor",
   "version": "1.0.0",
   "description": "Video thumbnail creation service",
-  "main": "dist/index.js",
+  "main": "src/index.ts",
   "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
   "scripts": {
+    "start": "node src/index.ts",
     "ci": "biome ci ./src",
-    "build": "tsc",
     "test": "tsc --noEmit",
     "format": "biome format ./src --write"
   },

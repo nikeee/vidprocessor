@@ -5,7 +5,7 @@ FROM node:alpine
     WORKDIR /app
     ENV NODE_ENV=production
 
-    RUN apk add --no-cache curl
+    RUN apk add --no-cache ffmpeg curl
 
     COPY package.json package-lock.json ./
     RUN --mount=type=bind,source=package.json,target=package.json \

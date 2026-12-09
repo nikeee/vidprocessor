@@ -4,9 +4,9 @@ import { createRoute, z } from "@hono/zod-openapi";
 import { bodyLimit } from "hono/body-limit";
 import { HTTPException } from "hono/http-exception";
 import mime from "mime-types";
-import config from "./config.js";
-import type { ServerInstance } from "./index.js";
-import { buildPreview } from "./preview.js";
+import config from "./config.ts";
+import type { ServerInstance } from "./index.ts";
+import { buildPreview } from "./preview.ts";
 
 const previewResponses = {
 	200: {

@@ -4,8 +4,8 @@ import { OpenAPIHono, z } from "@hono/zod-openapi";
 import { HTTPException } from "hono/http-exception";
 import { logger } from "hono/logger";
 
-import config from "./config.js";
-import routes from "./routes.js";
+import config from "./config.ts";
+import routes from "./routes.ts";
 
 const app = new OpenAPIHono({
 	defaultHook: (result, c) => {

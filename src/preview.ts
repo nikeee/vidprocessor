@@ -1,4 +1,4 @@
-import ffmpeg = require("fluent-ffmpeg");
+import ffmpeg from "fluent-ffmpeg";
 
 export interface PreviewOptions {
 	partCount: number;
