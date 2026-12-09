@@ -23,7 +23,7 @@
 		"ci": "vp check",
 		"test": "tsc --noEmit",
 		"format": "vp fmt",
-		"prepare": "vp config --no-agent"
+		"prepare": "vp config --no-agent || true"
 	},
 	"dependencies": {
 		"@hono/node-server": "^2.1.11",
