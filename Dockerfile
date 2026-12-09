@@ -1,14 +1,11 @@
 FROM node:alpine as builder
     WORKDIR /usr/app
-    COPY package.json package-lock.json ./
-    RUN npm ci
-    COPY . .
+    RUN --mount=type=bind,source=package.json,target=package.json \
+        --mount=type=bind,source=package-lock.json,target=package-lock.json \
+        --mount=type=cache,target=/root/.npm \
+        npm ci --no-audit
+    COPY ./ ./
     RUN npm run build
-
-FROM node:alpine as prod-dependencies
-    WORKDIR /usr/app
-    COPY package.json package-lock.json ./
-    RUN npm ci --omit=dev
 
 FROM node:alpine
     WORKDIR /app
@@ -17,7 +14,10 @@ FROM node:alpine
     RUN apk add --no-cache ffmpeg curl
 
     COPY package.json package-lock.json ./
-    COPY --from=builder /usr/app/node_modules /app/node_modules
+    RUN --mount=type=bind,source=package.json,target=package.json \
+        --mount=type=bind,source=package-lock.json,target=package-lock.json \
+        --mount=type=cache,target=/root/.npm \
+        npm ci --no-audit
 
     COPY --from=builder /usr/app/dist /app/dist
 
