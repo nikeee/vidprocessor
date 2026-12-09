@@ -1,16 +1,6 @@
 # syntax=docker/dockerfile:1
 # check=error=true
 
-FROM node:alpine AS builder
-    WORKDIR /usr/app
-    RUN --mount=type=bind,source=package.json,target=package.json \
-        --mount=type=bind,source=package-lock.json,target=package-lock.json \
-        --mount=type=cache,target=/root/.npm \
-        npm ci --no-audit
-    COPY ./ ./
-    RUN --mount=type=bind,source=package.json,target=package.json \
-        node --run build
-
 FROM node:alpine
     WORKDIR /app
     ENV NODE_ENV=production
@@ -23,7 +13,7 @@ FROM node:alpine
         --mount=type=cache,target=/root/.npm \
         npm ci --no-audit
 
-    COPY --from=builder /usr/app/dist /app/dist
+    COPY ./ ./
 
     EXPOSE 8080
     CMD ["node", "dist/index.js"]
