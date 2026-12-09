@@ -1,21 +1,21 @@
 {
-  "compilerOptions": {
-    "target": "es2024",
-    "module": "NodeNext",
+	"compilerOptions": {
+		"target": "es2024",
+		"module": "NodeNext",
 
-    "lib": ["es2024"],
-    "types": ["node"],
+		"lib": ["es2024"],
+		"types": ["node"],
 
-    "skipLibCheck": true,
-    "skipDefaultLibCheck": true,
+		"skipLibCheck": true,
+		"skipDefaultLibCheck": true,
 
-    "strict": true,
+		"strict": true,
 
-    "noEmit": true,
-    "allowImportingTsExtensions": true,
-    "erasableSyntaxOnly": true,
-    "verbatimModuleSyntax": true
-  },
-  "include": ["src"],
-  "exclude": ["node_modules"]
+		"noEmit": true,
+		"allowImportingTsExtensions": true,
+		"erasableSyntaxOnly": true,
+		"verbatimModuleSyntax": true
+	},
+	"include": ["src"],
+	"exclude": ["node_modules"]
 }

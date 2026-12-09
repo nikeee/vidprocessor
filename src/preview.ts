@@ -1,11 +1,4 @@
-import {
-	Decoder,
-	Demuxer,
-	Encoder,
-	FilterAPI,
-	Muxer,
-	pipeline,
-} from "node-av/api";
+import { Decoder, Demuxer, Encoder, FilterAPI, Muxer, pipeline } from "node-av/api";
 import { FF_ENCODER_LIBVPX_VP9 } from "node-av/constants";
 
 export interface PreviewOptions {

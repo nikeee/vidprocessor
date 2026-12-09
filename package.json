@@ -1,45 +1,46 @@
 {
-  "name": "vidprocessor",
-  "version": "1.0.0",
-  "description": "Video thumbnail creation service",
-  "main": "src/index.ts",
-  "type": "module",
-  "engines": {
-    "node": ">=26"
-  },
-  "scripts": {
-    "start": "node src/index.ts",
-    "ci": "biome ci ./src",
-    "test": "tsc --noEmit",
-    "format": "biome format ./src --write"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+ssh://git@github.com/nikeee/vidprocessor.git"
-  },
-  "keywords": [
-    "ffmpeg",
-    "thumbnail"
-  ],
-  "author": "Niklas Mollenhauer",
-  "license": "AGPL-3.0",
-  "bugs": {
-    "url": "https://github.com/nikeee/vidprocessor/issues"
-  },
-  "homepage": "https://github.com/nikeee/vidprocessor#readme",
-  "dependencies": {
-    "@hono/node-server": "^2.1.11",
-    "@hono/swagger-ui": "^0.6.3",
-    "@hono/zod-openapi": "^1.6.4",
-    "hono": "^5.0.0",
-    "mime-types": "^3.0.2",
-    "node-av": "^7.1.0",
-    "zod": "^4.6.7"
-  },
-  "devDependencies": {
-    "@biomejs/biome": "2.5.14",
-    "@types/mime-types": "^3.0.1",
-    "@types/node": "^26.6.11",
-    "typescript": "^7.0.2"
-  }
+	"name": "vidprocessor",
+	"version": "1.0.0",
+	"description": "Video thumbnail creation service",
+	"keywords": [
+		"ffmpeg",
+		"thumbnail"
+	],
+	"homepage": "https://github.com/nikeee/vidprocessor#readme",
+	"bugs": {
+		"url": "https://github.com/nikeee/vidprocessor/issues"
+	},
+	"license": "AGPL-3.0",
+	"author": "Niklas Mollenhauer",
+	"repository": {
+		"type": "git",
+		"url": "git+ssh://git@github.com/nikeee/vidprocessor.git"
+	},
+	"type": "module",
+	"main": "src/index.ts",
+	"scripts": {
+		"start": "node src/index.ts",
+		"ci": "vp check",
+		"test": "tsc --noEmit",
+		"format": "vp fmt",
+		"prepare": "vp config --no-agent"
+	},
+	"dependencies": {
+		"@hono/node-server": "^2.1.11",
+		"@hono/swagger-ui": "^0.6.3",
+		"@hono/zod-openapi": "^1.6.4",
+		"hono": "^5.0.0",
+		"mime-types": "^3.0.2",
+		"node-av": "^7.1.0",
+		"zod": "^4.6.7"
+	},
+	"devDependencies": {
+		"@types/mime-types": "^3.0.1",
+		"@types/node": "^26.6.11",
+		"typescript": "^7.0.2",
+		"vite-plus": "^1.10.0"
+	},
+	"engines": {
+		"node": ">=26"
+	}
 }

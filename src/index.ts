@@ -41,9 +41,8 @@ app.get("/docs", swaggerUI({ url: "/docs/json" }));
 
 routes(app);
 
-const server = serve(
-	{ fetch: app.fetch, port: config.port, hostname: config.host },
-	() => console.info("vidprocessor started"),
+const server = serve({ fetch: app.fetch, port: config.port, hostname: config.host }, () =>
+	console.info("vidprocessor started"),
 );
 
 function closeGracefully(signal: string) {
