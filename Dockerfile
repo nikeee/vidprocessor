@@ -16,7 +16,7 @@ FROM node:alpine
     COPY ./ ./
 
     EXPOSE 8080
-    CMD ["node", "dist/index.js"]
+    CMD ["node", "src/index.ts"]
 
     HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 \
         CMD curl --fail -I http://127.0.0.1:8080/_health || exit 1
