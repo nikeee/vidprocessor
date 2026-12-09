@@ -19,4 +19,4 @@ FROM node:alpine
     CMD ["node", "dist/index.js"]
 
     HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 \
-        CMD curl --fail -I http://localhost:8080/_health || exit 1
+        CMD curl --fail -I http://127.0.0.1:8080/_health || exit 1
