@@ -1,4 +1,12 @@
-import ffmpeg from "fluent-ffmpeg";
+import {
+	Decoder,
+	Demuxer,
+	Encoder,
+	FilterAPI,
+	Muxer,
+	pipeline,
+} from "node-av/api";
+import { FF_ENCODER_LIBVPX_VP9 } from "node-av/constants";
 
 export interface PreviewOptions {
 	partCount: number;
@@ -24,9 +32,15 @@ export async function buildPreview(
 		size: o.size.toFixed(0),
 	};
 
-	const probe = await ffprobe(inputFilePath);
-	const durationSeconds = probe.format.duration;
-	if (durationSeconds === undefined) {
+	await using input = await Demuxer.open(inputFilePath);
+
+	const videoStream = input.video();
+	if (!videoStream) {
+		throw new Error("Could not find a video stream.");
+	}
+
+	const durationSeconds = input.duration;
+	if (!(durationSeconds > 0)) {
 		throw new Error("Could not decode duration.");
 	}
 
@@ -44,34 +58,42 @@ export async function buildPreview(
 		];
 	}
 
-	return new Promise((resolve, reject) => {
-		ffmpeg(inputFilePath)
-			.videoFilters([
-				// "crop to fit" $opts.size (see this answer: https://superuser.com/a/1136305)
-				`scale=w=${opts.size}:h=${opts.size}:force_original_aspect_ratio=increase`,
-				`crop=${opts.size}:${opts.size}`,
-				...partSelectorFilters,
-			])
-			.withOption("-pix_fmt", "yuv420p") // increase compat; see: https://trac.ffmpeg.org/wiki/Encode/VP9
-			.noAudio()
-			.withOption("-movflags", "+faststart") // optimize video for streaming, especially important for thumbnails (if this applies to VP9)
-			.withOption("-c:v", "libvpx-vp9")
-			.withOption("-row-mt", "1")
-			.withOption("-quality", "good")
-			.withOption("-preset", "slow")
-			.withOption("-crf", "22")
-			.withOption("-b:v", "2000k")
-			.withOption("-maxrate", "2500k")
-			.once("error", reject)
-			.once("end", resolve)
-			.save(outputFilePath);
-	});
-}
+	using decoder = await Decoder.create(videoStream);
 
-function ffprobe(filePath: string): Promise<ffmpeg.FfprobeData> {
-	return new Promise((resolve, reject) => {
-		ffmpeg.ffprobe(filePath, (err, data) =>
-			err ? reject(err) : resolve(data),
-		);
+	using filter = FilterAPI.create(
+		[
+			// "crop to fit" $opts.size (see this answer: https://superuser.com/a/1136305)
+			`scale=w=${opts.size}:h=${opts.size}:force_original_aspect_ratio=increase`,
+			`crop=${opts.size}:${opts.size}`,
+			...partSelectorFilters,
+			"format=yuv420p", // increase compat; see: https://trac.ffmpeg.org/wiki/Encode/VP9
+		].join(","),
+		// Required for FRAME_RATE in setpts to be defined
+		{ framerate: videoStream.avgFrameRate },
+	);
+
+	using encoder = await Encoder.create(FF_ENCODER_LIBVPX_VP9, {
+		decoder,
+		filter,
+		context: {
+			bitRate: "2000k",
+			rcMaxRate: "2500k",
+			threadCount: 0,
+		},
+		options: {
+			"row-mt": true,
+			quality: "good",
+			crf: 22,
+		},
 	});
+
+	// Only the video stream is added, so the output has no audio
+	await using output = await Muxer.open(outputFilePath, {
+		format: "mp4",
+		options: {
+			movflags: "+faststart", // optimize video for streaming, especially important for thumbnails (if this applies to VP9)
+		},
+	});
+
+	await pipeline(input, decoder, filter, encoder, output).completion;
 }
