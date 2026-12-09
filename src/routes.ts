@@ -1,16 +1,14 @@
-import * as path from "node:path";
 import { createWriteStream } from "node:fs";
 import * as fs from "node:fs/promises";
-import { pipeline } from "node:stream/promises";
+import * as path from "node:path";
 import { Readable } from "node:stream";
-
-import mime from "mime-types";
-import errors from "http-errors";
+import { pipeline } from "node:stream/promises";
 import { Type } from "@fastify/type-provider-typebox";
-
+import errors from "http-errors";
+import mime from "mime-types";
+import config from "./config.js";
 import type { ServerInstance } from "./index.js";
 import { buildPreview } from "./preview.js";
-import config from "./config.js";
 
 export default async function routes(server: ServerInstance) {
 	server.get("/_health", async () => {
@@ -71,7 +69,7 @@ export default async function routes(server: ServerInstance) {
 		},
 		async (request, reply) => {
 			const data = await request.file();
-			if (!data || data.type !== "file" || data.fieldname !== "video") {
+			if (data?.type !== "file" || data.fieldname !== "video") {
 				throw new errors.BadRequest("Invalid file");
 			}
 
@@ -122,7 +120,7 @@ export default async function routes(server: ServerInstance) {
 			};
 		} finally {
 			if (dir) {
-				await fs.rmdir(dir, { recursive: true });
+				await fs.rm(dir, { recursive: true });
 			}
 		}
 	}

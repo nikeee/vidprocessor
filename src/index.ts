@@ -1,8 +1,8 @@
-import fastify from "fastify";
 import multipart from "@fastify/multipart";
 import swagger from "@fastify/swagger";
 import swaggerUi from "@fastify/swagger-ui";
 import type { TypeBoxTypeProvider } from "@fastify/type-provider-typebox";
+import fastify from "fastify";
 
 import config from "./config.js";
 import routes from "./routes.js";

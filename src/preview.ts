@@ -39,7 +39,7 @@ export async function buildPreview(
 
 		// Take only some frames matching the patterns specified after "select=" (see https://superuser.com/a/1189546)
 		partSelectorFilters = [
-			`select='lt(mod(t\,${partOffset})\,${o.partLengthInSeconds})'`,
+			`select='lt(mod(t,${partOffset}),${o.partLengthInSeconds})'`,
 			"setpts=N/FRAME_RATE/TB",
 		];
 	}
