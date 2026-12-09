@@ -8,7 +8,8 @@ FROM node:alpine AS builder
         --mount=type=cache,target=/root/.npm \
         npm ci --no-audit
     COPY ./ ./
-    RUN npm run build
+    RUN --mount=type=bind,source=package.json,target=package.json \
+        node --run build
 
 FROM node:alpine
     WORKDIR /app
