@@ -5,7 +5,7 @@ import { bodyLimit } from "hono/body-limit";
 import { HTTPException } from "hono/http-exception";
 import mime from "mime-types";
 import config from "./config.ts";
-import type { ServerInstance } from "./index.ts";
+import type { ServerInstance } from "./app.ts";
 import { buildPreview } from "./preview.ts";
 
 const previewResponses = {
